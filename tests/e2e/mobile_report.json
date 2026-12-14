@@ -1,0 +1,1013 @@
+{
+ "super_admin": {
+  "label": "מגמת הרבנות",
+  "screens": {
+   "/dashboard": {
+    "landed": "/dashboard",
+    "redirected": false,
+    "overflowX": false,
+    "overflowCount": 0,
+    "smallTargets": [],
+    "clipped": [],
+    "nav": {
+     "count": 5,
+     "itemWidth": 78,
+     "navHeight": 65,
+     "labels": [
+      "בית",
+      "הוזמנו",
+      "חיילים",
+      "משתמשים",
+      "עוד"
+     ]
+    },
+    "shot": "tests/e2e/screenshots/mobile/super_admin_dashboard.png"
+   },
+   "/users": {
+    "landed": "/users",
+    "redirected": false,
+    "overflowX": false,
+    "overflowCount": 0,
+    "smallTargets": [],
+    "clipped": [],
+    "nav": {
+     "count": 5,
+     "itemWidth": 78,
+     "navHeight": 65,
+     "labels": [
+      "בית",
+      "הוזמנו",
+      "חיילים",
+      "משתמשים",
+      "עוד"
+     ]
+    },
+    "shot": "tests/e2e/screenshots/mobile/super_admin_users.png"
+   },
+   "/soldiers": {
+    "landed": "/soldiers",
+    "redirected": false,
+    "overflowX": false,
+    "overflowCount": 0,
+    "smallTargets": [],
+    "clipped": [],
+    "nav": {
+     "count": 5,
+     "itemWidth": 78,
+     "navHeight": 65,
+     "labels": [
+      "בית",
+      "הוזמנו",
+      "חיילים",
+      "משתמשים",
+      "עוד"
+     ]
+    },
+    "shot": "tests/e2e/screenshots/mobile/super_admin_soldiers.png"
+   },
+   "/my-trainings": {
+    "landed": "/my-trainings",
+    "redirected": false,
+    "overflowX": false,
+    "overflowCount": 0,
+    "smallTargets": [],
+    "clipped": [],
+    "nav": {
+     "count": 5,
+     "itemWidth": 78,
+     "navHeight": 65,
+     "labels": [
+      "בית",
+      "הוזמנו",
+      "חיילים",
+      "משתמשים",
+      "עוד"
+     ]
+    },
+    "shot": "tests/e2e/screenshots/mobile/super_admin_my-trainings.png"
+   },
+   "/notifications": {
+    "landed": "/notifications",
+    "redirected": false,
+    "overflowX": false,
+    "overflowCount": 0,
+    "smallTargets": [],
+    "clipped": [],
+    "nav": {
+     "count": 5,
+     "itemWidth": 78,
+     "navHeight": 65,
+     "labels": [
+      "בית",
+      "הוזמנו",
+      "חיילים",
+      "משתמשים",
+      "עוד"
+     ]
+    },
+    "shot": "tests/e2e/screenshots/mobile/super_admin_notifications.png"
+   },
+   "/trainings": {
+    "landed": "/trainings",
+    "redirected": false,
+    "overflowX": false,
+    "overflowCount": 0,
+    "smallTargets": [],
+    "clipped": [],
+    "nav": {
+     "count": 5,
+     "itemWidth": 78,
+     "navHeight": 65,
+     "labels": [
+      "בית",
+      "הוזמנו",
+      "חיילים",
+      "משתמשים",
+      "עוד"
+     ]
+    },
+    "shot": "tests/e2e/screenshots/mobile/super_admin_trainings.png"
+   },
+   "/lectures": {
+    "landed": "/lectures",
+    "redirected": false,
+    "overflowX": false,
+    "overflowCount": 0,
+    "smallTargets": [],
+    "clipped": [],
+    "nav": {
+     "count": 5,
+     "itemWidth": 78,
+     "navHeight": 65,
+     "labels": [
+      "בית",
+      "הוזמנו",
+      "חיילים",
+      "משתמשים",
+      "עוד"
+     ]
+    },
+    "shot": "tests/e2e/screenshots/mobile/super_admin_lectures.png"
+   },
+   "/orders": {
+    "landed": "/orders",
+    "redirected": false,
+    "overflowX": false,
+    "overflowCount": 0,
+    "smallTargets": [],
+    "clipped": [],
+    "nav": null,
+    "shot": "tests/e2e/screenshots/mobile/super_admin_orders.png"
+   },
+   "/reports": {
+    "landed": "/reports",
+    "redirected": false,
+    "overflowX": false,
+    "overflowCount": 0,
+    "smallTargets": [],
+    "clipped": [],
+    "nav": {
+     "count": 5,
+     "itemWidth": 78,
+     "navHeight": 65,
+     "labels": [
+      "בית",
+      "הוזמנו",
+      "חיילים",
+      "משתמשים",
+      "עוד"
+     ]
+    },
+    "shot": "tests/e2e/screenshots/mobile/super_admin_reports.png"
+   },
+   "/my-requests": {
+    "landed": "/my-requests",
+    "redirected": false,
+    "overflowX": false,
+    "overflowCount": 0,
+    "smallTargets": [],
+    "clipped": [],
+    "nav": {
+     "count": 5,
+     "itemWidth": 78,
+     "navHeight": 65,
+     "labels": [
+      "בית",
+      "הוזמנו",
+      "חיילים",
+      "משתמשים",
+      "עוד"
+     ]
+    },
+    "shot": "tests/e2e/screenshots/mobile/super_admin_my-requests.png"
+   }
+  }
+ },
+ "division_admin": {
+  "label": "מפקד המגמה",
+  "screens": {
+   "/dashboard": {
+    "landed": "/dashboard",
+    "redirected": false,
+    "overflowX": false,
+    "overflowCount": 0,
+    "smallTargets": [],
+    "clipped": [],
+    "nav": {
+     "count": 5,
+     "itemWidth": 78,
+     "navHeight": 65,
+     "labels": [
+      "בית",
+      "הוזמנו",
+      "חיילים",
+      "משתמשים",
+      "עוד"
+     ]
+    },
+    "shot": "tests/e2e/screenshots/mobile/division_admin_dashboard.png"
+   },
+   "/users": {
+    "landed": "/users",
+    "redirected": false,
+    "overflowX": false,
+    "overflowCount": 0,
+    "smallTargets": [],
+    "clipped": [],
+    "nav": {
+     "count": 5,
+     "itemWidth": 78,
+     "navHeight": 65,
+     "labels": [
+      "בית",
+      "הוזמנו",
+      "חיילים",
+      "משתמשים",
+      "עוד"
+     ]
+    },
+    "shot": "tests/e2e/screenshots/mobile/division_admin_users.png"
+   },
+   "/soldiers": {
+    "landed": "/soldiers",
+    "redirected": false,
+    "overflowX": false,
+    "overflowCount": 0,
+    "smallTargets": [],
+    "clipped": [],
+    "nav": {
+     "count": 5,
+     "itemWidth": 78,
+     "navHeight": 65,
+     "labels": [
+      "בית",
+      "הוזמנו",
+      "חיילים",
+      "משתמשים",
+      "עוד"
+     ]
+    },
+    "shot": "tests/e2e/screenshots/mobile/division_admin_soldiers.png"
+   },
+   "/my-trainings": {
+    "landed": "/my-trainings",
+    "redirected": false,
+    "overflowX": false,
+    "overflowCount": 0,
+    "smallTargets": [],
+    "clipped": [],
+    "nav": {
+     "count": 5,
+     "itemWidth": 78,
+     "navHeight": 65,
+     "labels": [
+      "בית",
+      "הוזמנו",
+      "חיילים",
+      "משתמשים",
+      "עוד"
+     ]
+    },
+    "shot": "tests/e2e/screenshots/mobile/division_admin_my-trainings.png"
+   },
+   "/notifications": {
+    "landed": "/notifications",
+    "redirected": false,
+    "overflowX": false,
+    "overflowCount": 0,
+    "smallTargets": [],
+    "clipped": [],
+    "nav": {
+     "count": 5,
+     "itemWidth": 78,
+     "navHeight": 65,
+     "labels": [
+      "בית",
+      "הוזמנו",
+      "חיילים",
+      "משתמשים",
+      "עוד"
+     ]
+    },
+    "shot": "tests/e2e/screenshots/mobile/division_admin_notifications.png"
+   },
+   "/trainings": {
+    "landed": "/trainings",
+    "redirected": false,
+    "overflowX": false,
+    "overflowCount": 0,
+    "smallTargets": [],
+    "clipped": [],
+    "nav": {
+     "count": 5,
+     "itemWidth": 78,
+     "navHeight": 65,
+     "labels": [
+      "בית",
+      "הוזמנו",
+      "חיילים",
+      "משתמשים",
+      "עוד"
+     ]
+    },
+    "shot": "tests/e2e/screenshots/mobile/division_admin_trainings.png"
+   },
+   "/lectures": {
+    "landed": "/lectures",
+    "redirected": false,
+    "overflowX": false,
+    "overflowCount": 0,
+    "smallTargets": [],
+    "clipped": [],
+    "nav": {
+     "count": 5,
+     "itemWidth": 78,
+     "navHeight": 65,
+     "labels": [
+      "בית",
+      "הוזמנו",
+      "חיילים",
+      "משתמשים",
+      "עוד"
+     ]
+    },
+    "shot": "tests/e2e/screenshots/mobile/division_admin_lectures.png"
+   },
+   "/orders": {
+    "landed": "/orders",
+    "redirected": false,
+    "overflowX": false,
+    "overflowCount": 0,
+    "smallTargets": [],
+    "clipped": [],
+    "nav": null,
+    "shot": "tests/e2e/screenshots/mobile/division_admin_orders.png"
+   },
+   "/reports": {
+    "landed": "/reports",
+    "redirected": false,
+    "overflowX": false,
+    "overflowCount": 0,
+    "smallTargets": [],
+    "clipped": [],
+    "nav": {
+     "count": 5,
+     "itemWidth": 78,
+     "navHeight": 65,
+     "labels": [
+      "בית",
+      "הוזמנו",
+      "חיילים",
+      "משתמשים",
+      "עוד"
+     ]
+    },
+    "shot": "tests/e2e/screenshots/mobile/division_admin_reports.png"
+   },
+   "/my-requests": {
+    "landed": "/my-requests",
+    "redirected": false,
+    "overflowX": false,
+    "overflowCount": 0,
+    "smallTargets": [],
+    "clipped": [],
+    "nav": {
+     "count": 5,
+     "itemWidth": 78,
+     "navHeight": 65,
+     "labels": [
+      "בית",
+      "הוזמנו",
+      "חיילים",
+      "משתמשים",
+      "עוד"
+     ]
+    },
+    "shot": "tests/e2e/screenshots/mobile/division_admin_my-requests.png"
+   }
+  }
+ },
+ "admin": {
+  "label": "קצין",
+  "screens": {
+   "/dashboard": {
+    "landed": "/dashboard",
+    "redirected": false,
+    "overflowX": false,
+    "overflowCount": 0,
+    "smallTargets": [],
+    "clipped": [],
+    "nav": {
+     "count": 5,
+     "itemWidth": 78,
+     "navHeight": 65,
+     "labels": [
+      "בית",
+      "שלי",
+      "חיילים",
+      "אימונים",
+      "עוד"
+     ]
+    },
+    "shot": "tests/e2e/screenshots/mobile/admin_dashboard.png"
+   },
+   "/users": {
+    "landed": "/users",
+    "redirected": false,
+    "overflowX": false,
+    "overflowCount": 0,
+    "smallTargets": [],
+    "clipped": [],
+    "nav": {
+     "count": 5,
+     "itemWidth": 78,
+     "navHeight": 65,
+     "labels": [
+      "בית",
+      "שלי",
+      "חיילים",
+      "אימונים",
+      "עוד"
+     ]
+    },
+    "shot": "tests/e2e/screenshots/mobile/admin_users.png"
+   },
+   "/soldiers": {
+    "landed": "/soldiers",
+    "redirected": false,
+    "overflowX": false,
+    "overflowCount": 0,
+    "smallTargets": [],
+    "clipped": [],
+    "nav": {
+     "count": 5,
+     "itemWidth": 78,
+     "navHeight": 65,
+     "labels": [
+      "בית",
+      "שלי",
+      "חיילים",
+      "אימונים",
+      "עוד"
+     ]
+    },
+    "shot": "tests/e2e/screenshots/mobile/admin_soldiers.png"
+   },
+   "/my-trainings": {
+    "landed": "/my-trainings",
+    "redirected": false,
+    "overflowX": false,
+    "overflowCount": 0,
+    "smallTargets": [],
+    "clipped": [],
+    "nav": {
+     "count": 5,
+     "itemWidth": 78,
+     "navHeight": 65,
+     "labels": [
+      "בית",
+      "שלי",
+      "חיילים",
+      "אימונים",
+      "עוד"
+     ]
+    },
+    "shot": "tests/e2e/screenshots/mobile/admin_my-trainings.png"
+   },
+   "/notifications": {
+    "landed": "/notifications",
+    "redirected": false,
+    "overflowX": false,
+    "overflowCount": 0,
+    "smallTargets": [],
+    "clipped": [],
+    "nav": {
+     "count": 5,
+     "itemWidth": 78,
+     "navHeight": 65,
+     "labels": [
+      "בית",
+      "שלי",
+      "חיילים",
+      "אימונים",
+      "עוד"
+     ]
+    },
+    "shot": "tests/e2e/screenshots/mobile/admin_notifications.png"
+   },
+   "/trainings": {
+    "landed": "/trainings",
+    "redirected": false,
+    "overflowX": false,
+    "overflowCount": 0,
+    "smallTargets": [],
+    "clipped": [],
+    "nav": {
+     "count": 5,
+     "itemWidth": 78,
+     "navHeight": 65,
+     "labels": [
+      "בית",
+      "שלי",
+      "חיילים",
+      "אימונים",
+      "עוד"
+     ]
+    },
+    "shot": "tests/e2e/screenshots/mobile/admin_trainings.png"
+   },
+   "/lectures": {
+    "landed": "/lectures",
+    "redirected": false,
+    "overflowX": false,
+    "overflowCount": 0,
+    "smallTargets": [],
+    "clipped": [],
+    "nav": {
+     "count": 5,
+     "itemWidth": 78,
+     "navHeight": 65,
+     "labels": [
+      "בית",
+      "שלי",
+      "חיילים",
+      "אימונים",
+      "עוד"
+     ]
+    },
+    "shot": "tests/e2e/screenshots/mobile/admin_lectures.png"
+   },
+   "/orders": {
+    "landed": "/orders",
+    "redirected": false,
+    "overflowX": false,
+    "overflowCount": 0,
+    "smallTargets": [],
+    "clipped": [],
+    "nav": null,
+    "shot": "tests/e2e/screenshots/mobile/admin_orders.png"
+   },
+   "/reports": {
+    "landed": "/dashboard",
+    "redirected": true,
+    "overflowX": false,
+    "overflowCount": 0,
+    "smallTargets": [],
+    "clipped": [],
+    "nav": {
+     "count": 5,
+     "itemWidth": 78,
+     "navHeight": 65,
+     "labels": [
+      "בית",
+      "שלי",
+      "חיילים",
+      "אימונים",
+      "עוד"
+     ]
+    },
+    "shot": "tests/e2e/screenshots/mobile/admin_reports.png"
+   },
+   "/my-requests": {
+    "landed": "/my-requests",
+    "redirected": false,
+    "overflowX": false,
+    "overflowCount": 0,
+    "smallTargets": [],
+    "clipped": [],
+    "nav": {
+     "count": 5,
+     "itemWidth": 78,
+     "navHeight": 65,
+     "labels": [
+      "בית",
+      "שלי",
+      "חיילים",
+      "אימונים",
+      "עוד"
+     ]
+    },
+    "shot": "tests/e2e/screenshots/mobile/admin_my-requests.png"
+   }
+  }
+ },
+ "instructor": {
+  "label": "חונך",
+  "screens": {
+   "/dashboard": {
+    "landed": "/dashboard",
+    "redirected": false,
+    "overflowX": false,
+    "overflowCount": 0,
+    "smallTargets": [],
+    "clipped": [],
+    "nav": {
+     "count": 5,
+     "itemWidth": 78,
+     "navHeight": 65,
+     "labels": [
+      "בית",
+      "שלי",
+      "חיילים",
+      "אימונים",
+      "עוד"
+     ]
+    },
+    "shot": "tests/e2e/screenshots/mobile/instructor_dashboard.png"
+   },
+   "/users": {
+    "landed": "/users",
+    "redirected": false,
+    "overflowX": false,
+    "overflowCount": 0,
+    "smallTargets": [],
+    "clipped": [],
+    "nav": {
+     "count": 5,
+     "itemWidth": 78,
+     "navHeight": 65,
+     "labels": [
+      "בית",
+      "שלי",
+      "חיילים",
+      "אימונים",
+      "עוד"
+     ]
+    },
+    "shot": "tests/e2e/screenshots/mobile/instructor_users.png"
+   },
+   "/soldiers": {
+    "landed": "/soldiers",
+    "redirected": false,
+    "overflowX": false,
+    "overflowCount": 0,
+    "smallTargets": [],
+    "clipped": [],
+    "nav": {
+     "count": 5,
+     "itemWidth": 78,
+     "navHeight": 65,
+     "labels": [
+      "בית",
+      "שלי",
+      "חיילים",
+      "אימונים",
+      "עוד"
+     ]
+    },
+    "shot": "tests/e2e/screenshots/mobile/instructor_soldiers.png"
+   },
+   "/my-trainings": {
+    "landed": "/my-trainings",
+    "redirected": false,
+    "overflowX": false,
+    "overflowCount": 0,
+    "smallTargets": [],
+    "clipped": [],
+    "nav": {
+     "count": 5,
+     "itemWidth": 78,
+     "navHeight": 65,
+     "labels": [
+      "בית",
+      "שלי",
+      "חיילים",
+      "אימונים",
+      "עוד"
+     ]
+    },
+    "shot": "tests/e2e/screenshots/mobile/instructor_my-trainings.png"
+   },
+   "/notifications": {
+    "landed": "/notifications",
+    "redirected": false,
+    "overflowX": false,
+    "overflowCount": 0,
+    "smallTargets": [],
+    "clipped": [],
+    "nav": {
+     "count": 5,
+     "itemWidth": 78,
+     "navHeight": 65,
+     "labels": [
+      "בית",
+      "שלי",
+      "חיילים",
+      "אימונים",
+      "עוד"
+     ]
+    },
+    "shot": "tests/e2e/screenshots/mobile/instructor_notifications.png"
+   },
+   "/trainings": {
+    "landed": "/trainings",
+    "redirected": false,
+    "overflowX": false,
+    "overflowCount": 0,
+    "smallTargets": [],
+    "clipped": [],
+    "nav": {
+     "count": 5,
+     "itemWidth": 78,
+     "navHeight": 65,
+     "labels": [
+      "בית",
+      "שלי",
+      "חיילים",
+      "אימונים",
+      "עוד"
+     ]
+    },
+    "shot": "tests/e2e/screenshots/mobile/instructor_trainings.png"
+   },
+   "/lectures": {
+    "landed": "/lectures",
+    "redirected": false,
+    "overflowX": false,
+    "overflowCount": 0,
+    "smallTargets": [],
+    "clipped": [],
+    "nav": {
+     "count": 5,
+     "itemWidth": 78,
+     "navHeight": 65,
+     "labels": [
+      "בית",
+      "שלי",
+      "חיילים",
+      "אימונים",
+      "עוד"
+     ]
+    },
+    "shot": "tests/e2e/screenshots/mobile/instructor_lectures.png"
+   },
+   "/orders": {
+    "landed": "/orders",
+    "redirected": false,
+    "overflowX": false,
+    "overflowCount": 0,
+    "smallTargets": [],
+    "clipped": [],
+    "nav": null,
+    "shot": "tests/e2e/screenshots/mobile/instructor_orders.png"
+   },
+   "/reports": {
+    "landed": "/dashboard",
+    "redirected": true,
+    "overflowX": false,
+    "overflowCount": 0,
+    "smallTargets": [],
+    "clipped": [],
+    "nav": {
+     "count": 5,
+     "itemWidth": 78,
+     "navHeight": 65,
+     "labels": [
+      "בית",
+      "שלי",
+      "חיילים",
+      "אימונים",
+      "עוד"
+     ]
+    },
+    "shot": "tests/e2e/screenshots/mobile/instructor_reports.png"
+   },
+   "/my-requests": {
+    "landed": "/my-requests",
+    "redirected": false,
+    "overflowX": false,
+    "overflowCount": 0,
+    "smallTargets": [],
+    "clipped": [],
+    "nav": {
+     "count": 5,
+     "itemWidth": 78,
+     "navHeight": 65,
+     "labels": [
+      "בית",
+      "שלי",
+      "חיילים",
+      "אימונים",
+      "עוד"
+     ]
+    },
+    "shot": "tests/e2e/screenshots/mobile/instructor_my-requests.png"
+   }
+  }
+ },
+ "user": {
+  "label": "משתמש רגיל",
+  "screens": {
+   "/dashboard": {
+    "landed": "/dashboard",
+    "redirected": false,
+    "overflowX": false,
+    "overflowCount": 0,
+    "smallTargets": [],
+    "clipped": [],
+    "nav": {
+     "count": 4,
+     "itemWidth": 98,
+     "navHeight": 65,
+     "labels": [
+      "בית",
+      "אימונים",
+      "לומדות",
+      "רב הפקודות"
+     ]
+    },
+    "shot": "tests/e2e/screenshots/mobile/user_dashboard.png"
+   },
+   "/users": {
+    "landed": "/users",
+    "redirected": false,
+    "overflowX": false,
+    "overflowCount": 0,
+    "smallTargets": [],
+    "clipped": [],
+    "nav": {
+     "count": 4,
+     "itemWidth": 98,
+     "navHeight": 65,
+     "labels": [
+      "בית",
+      "אימונים",
+      "לומדות",
+      "רב הפקודות"
+     ]
+    },
+    "shot": "tests/e2e/screenshots/mobile/user_users.png"
+   },
+   "/soldiers": {
+    "landed": "/dashboard",
+    "redirected": true,
+    "overflowX": false,
+    "overflowCount": 0,
+    "smallTargets": [],
+    "clipped": [],
+    "nav": {
+     "count": 4,
+     "itemWidth": 98,
+     "navHeight": 65,
+     "labels": [
+      "בית",
+      "אימונים",
+      "לומדות",
+      "רב הפקודות"
+     ]
+    },
+    "shot": "tests/e2e/screenshots/mobile/user_soldiers.png"
+   },
+   "/my-trainings": {
+    "landed": "/my-trainings",
+    "redirected": false,
+    "overflowX": false,
+    "overflowCount": 0,
+    "smallTargets": [],
+    "clipped": [],
+    "nav": {
+     "count": 4,
+     "itemWidth": 98,
+     "navHeight": 65,
+     "labels": [
+      "בית",
+      "אימונים",
+      "לומדות",
+      "רב הפקודות"
+     ]
+    },
+    "shot": "tests/e2e/screenshots/mobile/user_my-trainings.png"
+   },
+   "/notifications": {
+    "landed": "/notifications",
+    "redirected": false,
+    "overflowX": false,
+    "overflowCount": 0,
+    "smallTargets": [],
+    "clipped": [],
+    "nav": {
+     "count": 4,
+     "itemWidth": 98,
+     "navHeight": 65,
+     "labels": [
+      "בית",
+      "אימונים",
+      "לומדות",
+      "רב הפקודות"
+     ]
+    },
+    "shot": "tests/e2e/screenshots/mobile/user_notifications.png"
+   },
+   "/trainings": {
+    "landed": "/trainings",
+    "redirected": false,
+    "overflowX": false,
+    "overflowCount": 0,
+    "smallTargets": [],
+    "clipped": [],
+    "nav": {
+     "count": 4,
+     "itemWidth": 98,
+     "navHeight": 65,
+     "labels": [
+      "בית",
+      "אימונים",
+      "לומדות",
+      "רב הפקודות"
+     ]
+    },
+    "shot": "tests/e2e/screenshots/mobile/user_trainings.png"
+   },
+   "/lectures": {
+    "landed": "/lectures",
+    "redirected": false,
+    "overflowX": false,
+    "overflowCount": 0,
+    "smallTargets": [],
+    "clipped": [],
+    "nav": {
+     "count": 4,
+     "itemWidth": 98,
+     "navHeight": 65,
+     "labels": [
+      "בית",
+      "אימונים",
+      "לומדות",
+      "רב הפקודות"
+     ]
+    },
+    "shot": "tests/e2e/screenshots/mobile/user_lectures.png"
+   },
+   "/orders": {
+    "landed": "/orders",
+    "redirected": false,
+    "overflowX": false,
+    "overflowCount": 0,
+    "smallTargets": [],
+    "clipped": [],
+    "nav": null,
+    "shot": "tests/e2e/screenshots/mobile/user_orders.png"
+   },
+   "/reports": {
+    "landed": "/dashboard",
+    "redirected": true,
+    "overflowX": false,
+    "overflowCount": 0,
+    "smallTargets": [],
+    "clipped": [],
+    "nav": {
+     "count": 4,
+     "itemWidth": 98,
+     "navHeight": 65,
+     "labels": [
+      "בית",
+      "אימונים",
+      "לומדות",
+      "רב הפקודות"
+     ]
+    },
+    "shot": "tests/e2e/screenshots/mobile/user_reports.png"
+   },
+   "/my-requests": {
+    "landed": "/my-requests",
+    "redirected": false,
+    "overflowX": false,
+    "overflowCount": 0,
+    "smallTargets": [],
+    "clipped": [],
+    "nav": {
+     "count": 4,
+     "itemWidth": 98,
+     "navHeight": 65,
+     "labels": [
+      "בית",
+      "אימונים",
+      "לומדות",
+      "רב הפקודות"
+     ]
+    },
+    "shot": "tests/e2e/screenshots/mobile/user_my-requests.png"
+   }
+  }
+ }
+}

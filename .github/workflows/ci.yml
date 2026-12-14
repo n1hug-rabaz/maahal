@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      # ב-main הבנייה מתבצעת ב-job הפריסה (vercel build) — לא כאן, כדי לא לבנות פעמיים.
+      - name: Build
+        if: github.ref != 'refs/heads/main'
+        run: npm run build
+
+  # הפריסה נבנית כאן, ב-GitHub Actions, ונשלחת לוורסל כתוצר מוכן (prebuilt).
+  # כך וורסל לא מבצעת בנייה ולא גובה דקות Build CPU.
+  deploy:
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_ORG_ID: team_rVnnuDakqiybbDgqQvK5RsId
+      VERCEL_PROJECT_ID: prj_E0SK6uZnT0p5rPf216QM0Y7iWPXR
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      # משיכת הגדרות הפרויקט ומשתני הסביבה מוורסל (הם נשארים שם, לא מוכפלים כאן).
+      - name: Vercel pull
+        run: npx --yes vercel@64 pull --yes --environment=production --token="$VERCEL_TOKEN"
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+
+      - name: Vercel build (prebuilt)
+        run: npx --yes vercel@64 build --prod --token="$VERCEL_TOKEN"
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+
+      - name: Deploy prebuilt to production
+        run: |
+          url=$(npx --yes vercel@64 deploy --prebuilt --prod --yes --token="$VERCEL_TOKEN")
+          echo "### Deployed to production" >> "$GITHUB_STEP_SUMMARY"
+          echo "$url" >> "$GITHUB_STEP_SUMMARY"
+          echo "Deployed: $url"
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}

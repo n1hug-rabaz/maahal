@@ -1,0 +1,8 @@
+{
+  "buildCommand": "npm --loglevel=error run build",
+  "outputDirectory": ".next",
+  "devCommand": "npm run dev",
+  "installCommand": "npm install --loglevel=error",
+  "framework": "nextjs",
+  "ignoreCommand": "exit 0"
+}

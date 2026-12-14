@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Override Tailwind forms plugin's custom dropdown arrow */
+select {
+  background-image: none !important;
+  background: none !important;
+}
+
+/* Remove the arrow in Firefox */
+select {
+  -moz-appearance: none !important;
+  appearance: none !important;
+}
+
+/* Remove the arrow in Chrome/Safari */
+select {
+  -webkit-appearance: none !important;
+}
+
+/* Remove the arrow in IE/Edge */
+select::-ms-expand {
+  display: none !important;
+}
+
+/* Also remove any pseudo-element from forms plugin */
+select::after {
+  content: none !important;
+}
+
+/* For the specific custom-select class */
+.select-no-arrow {
+  background-image: none !important;
+  background: none !important;
+}
+
+.select-no-arrow::after {
+  content: none !important;
+}
+
+
+:root {
+  --foreground-rgb: 15, 23, 42;
+  --background-start-rgb: 248, 250, 252;
+  --background-end-rgb: 255, 255, 255;
+}
+
+.dark:root {
+  --foreground-rgb: 248, 250, 252;
+  --background-start-rgb: 15, 23, 42;
+  --background-end-rgb: 30, 41, 59;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+      to bottom,
+      transparent,
+      rgb(var(--background-end-rgb))
+    )
+    rgb(var(--background-start-rgb));
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+
+/* נגישות מקלדת: מסגרת מיקוד ברורה למי שמנווט ב-Tab.
+   לא מופיעה בשימוש בעכבר, כדי לא להפריע. */
+:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* קיצורי דרך גלויים לקוראי מסך */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+
+/* מעבר עדין בין מסכים — מופעל ב-PageTransition */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* מכבדים בקשה של מערכת להפחתת תנועה */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── מעבר בין מסכים ─────────────────────────────────────────────
+   דהייה פנימה עדינה. רק opacity ו-transform — תכונות שלא מפעילות
+   חישוב פריסה מחדש, ולכן לא מייצרות קפיצות תוכן. */
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; }
+}
+
+/*
+ * בלי fill-mode: אחרי 160ms ה-transform נעלם לגמרי.
+ * הסיבה: כל transform — אפילו זהות — הופך את העמוד ל"מכיל" של
+ * position:fixed, ואז מודאל או תפריט שנפתחים בתוכו מתמקמים מול
+ * העמוד ולא מול המסך. זו הייתה הסיבה למודאלים שנפתחו מחוץ לתצוגה.
+ */
+/*
+ * בלי will-change: הוא יוצר stacking context, ואז ההדר הקבוע (z-30)
+ * נצבע מעל כל מודאל שבתוך העמוד — גם כשהוא z-50. זה מה שהסתיר
+ * פופאפים בחלק העליון בדסקטופ.
+ */
+.page-enter {
+  animation: page-in 160ms ease-out;
+}
+
+/* נגישות: מי שביקש צמצום תנועה — מקבל מעבר מיידי, בלי אנימציה */
+@media (prefers-reduced-motion: reduce) {
+  .page-enter { animation: none; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── מסך הביניים של הכניסה ───────────────────────────────────────────
+ * אותה שפה כמו מסך הביניים של חנות סוויט מרקט: הילה, לוגו, טבעת
+ * התקדמות אמיתית, כיתוב, ואז נשימה. הכל CSS, לפני הידרציה.
+ */
+@keyframes maal-halo-in { from { opacity: 0; transform: scale(0.7); } to { opacity: 1; transform: scale(1); } }
+@keyframes maal-logo-in { 0% { opacity: 0; transform: scale(0.82); } 60% { opacity: 1; transform: scale(1.02); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes maal-arc-in  { from { stroke-dashoffset: 289; } to { stroke-dashoffset: 72; } }
+@keyframes maal-text-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes maal-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+@keyframes maal-rotor   { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+.maal-splash-halo     { animation: maal-halo-in 520ms ease-out both; }
+.maal-splash-logo     { animation: maal-logo-in 640ms cubic-bezier(.22,1,.36,1) both, maal-breathe 2.8s ease-in-out 900ms infinite; }
+.maal-splash-arc      { animation: maal-arc-in 1100ms cubic-bezier(.4,0,.2,1) 260ms both; }
+.maal-splash-rotor    { animation: maal-rotor 1.6s linear 1200ms infinite; }
+.maal-splash-text     { animation: maal-text-in 420ms ease-out 520ms both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .maal-splash-halo, .maal-splash-logo, .maal-splash-arc, .maal-splash-rotor, .maal-splash-text { animation: none; }
+  .maal-splash-arc { stroke-dashoffset: 72; }
+}

@@ -1,0 +1,11 @@
+.vercel
+
+node_modules/
+.next/
+.env*
+
+# ארטיפקט בנייה
+*.tsbuildinfo
+
+.vercel
+.env*
