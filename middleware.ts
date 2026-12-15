@@ -121,7 +121,7 @@ export async function middleware(request: NextRequest) {
 // קבצים סטטיים ו-API לא עוברים כאן.
 export const config = {
   matcher: [
-    // כל נתיב שאינו API, נכס סטטי או קובץ עם סיומת של נכס
-    '/((?!api/|_next/|icons/|images/|.*\\.(?:png|jpg|jpeg|webp|svg|ico|gif|txt|xml|json|webmanifest|css|js|woff2?)$).*)',
+    // כל נתיב שאינו API / auth gateway / rest gateway / נכס סטטי
+    '/((?!api/|auth/v1/|rest/v1/|_next/|icons/|images/|.*\\.(?:png|jpg|jpeg|webp|svg|ico|gif|txt|xml|json|webmanifest|css|js|woff2?)$).*)',
   ],
 }
