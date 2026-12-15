@@ -16,6 +16,9 @@ import { isPublicPath, updateSession } from '@/lib/supabase/middleware'
 const IDLE_MS = 12 * 60 * 60 * 1000
 const ACTIVITY_COOKIE = 'maal-activity'
 
+/** השלמת הרשמה אחרי כניסה עם Google — רק למחובר שאין לו עדיין פרופיל */
+const SIGNUP_PATH = '/signup'
+
 /**
  * חותם את זמן הפעילות בכל תגובה — **כולל דפים ציבוריים**.
  *
@@ -71,11 +74,25 @@ export async function middleware(request: NextRequest) {
     }
   }
 
-  const { data: userData } = await supabase
+  const { data: userData, error: profileError } = await supabase
     .from('users')
     .select('full_name, role, military_rank, military_role')
     .eq('id', user.id)
     .maybeSingle()
+
+  // מחובר בלי פרופיל = נרשם עם Google ועוד לא השלים הרשמה, או קצין/חונך
+  // שממתין לאישור. מקומו היחיד הוא מסך ההרשמה. בודקים רק כשהשאילתה הצליחה,
+  // כדי שתקלת רשת לא תזרוק משתמש קיים למסך ההרשמה.
+  const hasNoProfile = !profileError && !userData
+  if (hasNoProfile) {
+    if (pathname === SIGNUP_PATH || isPublicPath(pathname)) {
+      return stampActivity(withCookies(NextResponse.next()))
+    }
+    return withCookies(NextResponse.redirect(new URL(SIGNUP_PATH, request.url)))
+  }
+  if (userData && pathname === SIGNUP_PATH) {
+    return withCookies(NextResponse.redirect(new URL('/dashboard', request.url)))
+  }
 
   const role = userData?.role || 'user'
 

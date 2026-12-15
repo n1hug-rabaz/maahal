@@ -5,10 +5,18 @@ import Image from 'next/image'
 import Link from 'next/link'
 import SkipLink from '@/components/layout/SkipLink'
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
 import { createClient } from "@/lib/supabase/client"
-import { User, Eye, EyeOff } from "lucide-react"
+import { User, Eye, EyeOff, ShieldCheck } from "lucide-react"
+import GoogleIcon from "@/components/auth/GoogleIcon"
+
+type GoogleKind = 'soldier' | 'staff'
+
+const OAUTH_ERRORS: Record<string, string> = {
+  google_cancelled: 'הכניסה עם Google בוטלה. אפשר לנסות שוב.',
+  google_failed: 'הכניסה עם Google לא הושלמה. נסה שוב.',
+}
 
 export default function LoginPage() {
   const router = useRouter()
@@ -19,6 +27,33 @@ export default function LoginPage() {
   const [forgotOpen, setForgotOpen] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [invalid, setInvalid] = useState<{ id?: boolean; pw?: boolean }>({})
+  const [googleLoading, setGoogleLoading] = useState<GoogleKind | null>(null)
+
+  // שגיאה שחזרה מ-/auth/callback. נקרא מה-URL ישירות ולא דרך useSearchParams,
+  // כדי שהדף יישאר סטטי בבנייה.
+  useEffect(() => {
+    const code = new URLSearchParams(window.location.search).get('error')
+    if (code && OAUTH_ERRORS[code]) setError(OAUTH_ERRORS[code])
+  }, [])
+
+  async function handleGoogle(kind: GoogleKind) {
+    setError(null)
+    setGoogleLoading(kind)
+    const supabase = createClient()
+    const { error: oauthError } = await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: {
+        redirectTo: `${window.location.origin}/auth/callback?kind=${kind}`,
+        // תמיד לאפשר בחירת חשבון — במכשיר משותף זה ההבדל בין שני אנשים
+        queryParams: { prompt: 'select_account' },
+      },
+    })
+    // בהצלחה הדפדפן כבר עובר ל-Google; מכאן ממשיכים רק בכישלון
+    if (oauthError) {
+      setError('לא ניתן להתחבר עם Google כרגע. נסה שוב מאוחר יותר.')
+      setGoogleLoading(null)
+    }
+  }
 
   async function handleLogin(e: React.FormEvent) {
     e.preventDefault()
@@ -198,6 +233,38 @@ export default function LoginPage() {
             >
               שכחתי סיסמה
             </button>
+          </div>
+
+          <div className="flex items-center gap-3" aria-hidden="true">
+            <span className="h-px flex-1 bg-slate-200" />
+            <span className="text-xs text-slate-600">או</span>
+            <span className="h-px flex-1 bg-slate-200" />
+          </div>
+
+          <div className="space-y-3">
+            <button
+              type="button"
+              onClick={() => handleGoogle('soldier')}
+              disabled={googleLoading !== null || loading}
+              className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-60 text-slate-800 font-bold text-sm transition-colors"
+            >
+              <GoogleIcon className="h-5 w-5" />
+              {googleLoading === 'soldier' ? 'מעביר ל-Google...' : 'כניסה / הרשמה עם Google'}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleGoogle('staff')}
+              disabled={googleLoading !== null || loading}
+              aria-describedby="staff-google-hint"
+              className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-lg border border-slate-800 bg-slate-900 hover:bg-slate-800 disabled:opacity-60 text-white font-bold text-sm transition-colors"
+            >
+              <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+              {googleLoading === 'staff' ? 'מעביר ל-Google...' : 'כניסת סגל (קצין / חונך) עם Google'}
+            </button>
+            <p id="staff-google-hint" className="text-xs text-slate-600 text-center leading-5">
+              הרשמת סגל נכנסת לתוקף רק לאחר אישור מפקד המגמה.
+            </p>
           </div>
 
         </form>

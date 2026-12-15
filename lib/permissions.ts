@@ -41,6 +41,7 @@ export type NavKey =
   | 'users'
   | 'reports'
   | 'password-requests'
+  | 'signup-requests'
   | 'more'
 
 export interface NavItem {
@@ -76,6 +77,7 @@ export const NAV_ITEMS: NavItem[] = [
   { key: 'trainings', label: 'תפריט אימונים', shortLabel: 'אימונים', href: '/trainings', roles: ALL_ROLES, moreOnly: true },
   { key: 'lectures', label: 'לומדות', shortLabel: 'לומדות', href: '/lectures', roles: ALL_ROLES, moreOnly: true },
   { key: 'password-requests', label: 'איפוסי סיסמה', shortLabel: 'איפוסים', href: '/password-requests', roles: DIVISION_ROLES, moreOnly: true },
+  { key: 'signup-requests', label: 'בקשות הצטרפות', shortLabel: 'הצטרפות', href: '/signup-requests', roles: DIVISION_ROLES, moreOnly: true },
 ]
 
 /** התווית הקצרה למובייל, לפי התפקיד */
@@ -127,6 +129,7 @@ export const PROTECTED_ROUTES: { prefix: string; roles: Role[] }[] = [
   { prefix: '/notifications', roles: ALL_ROLES },
   { prefix: '/reports',  roles: DIVISION_ROLES },
   { prefix: '/password-requests', roles: DIVISION_ROLES },
+  { prefix: '/signup-requests', roles: DIVISION_ROLES },
   { prefix: '/decisions', roles: DIVISION_ROLES },
 ]
 

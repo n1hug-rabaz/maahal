@@ -29,6 +29,8 @@ export const NOTIFICATION_STYLES: Record<string, { label: string; tone: string; 
   training_created: { label: 'בקשה חדשה', tone: 'bg-yellow-50 text-yellow-700 border border-yellow-200', accent: 'border-r-yellow-300' },
   request_stale: { label: 'ממתין לאישור', tone: 'bg-yellow-100 text-yellow-800 border border-yellow-300', accent: 'border-r-yellow-400' },
   training_reminder: { label: 'תזכורת', tone: 'bg-amber-50 text-amber-700 border border-amber-200', accent: 'border-r-amber-300' },
+  signup_request: { label: 'הצטרפות', tone: 'bg-indigo-50 text-indigo-700 border border-indigo-200', accent: 'border-r-indigo-400' },
+  signup_approved: { label: 'ברוך הבא', tone: 'bg-green-50 text-green-700 border border-green-200', accent: 'border-r-green-400' },
   password_reset: { label: 'איפוס סיסמה', tone: 'bg-violet-50 text-violet-700 border border-violet-200', accent: 'border-r-violet-400' },
   training_completed: { label: 'הסתיים', tone: 'bg-blue-50 text-blue-700 border border-blue-200', accent: 'border-r-blue-400' },
   feedback_received: { label: 'משוב', tone: 'bg-violet-50 text-violet-700 border border-violet-200', accent: 'border-r-violet-400' },
@@ -106,6 +108,12 @@ export function notificationHref(n: {
       return n.request_id ? `/feedback/${n.request_id}` : '/my-trainings'
     case 'feedback_received':
       return n.request_id ? `/reports/feedback?focus=${n.request_id}` : '/reports/feedback'
+    case 'signup_request': {
+      const sid = typeof n.data?.signup_id === 'string' ? n.data.signup_id : null
+      return sid ? `/signup-requests?focus=${sid}` : '/signup-requests'
+    }
+    case 'signup_approved':
+      return '/dashboard'
     case 'password_reset': {
       const rid = typeof n.data?.request_id === 'string' ? n.data.request_id : null
       return rid ? `/password-requests?focus=${rid}` : '/password-requests'
