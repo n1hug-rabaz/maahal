@@ -88,7 +88,7 @@ export async function handleGoTrue(req: Request): Promise<Response> {
     }
 
     if (req.method === 'POST' && path === '/token') {
-      return token(req)
+      return token(req, url)
     }
 
     if (req.method === 'GET' && path === '/user') {
@@ -200,7 +200,7 @@ async function oauthCallback(url: URL) {
   return Response.redirect(redirect.toString(), 302)
 }
 
-async function token(req: Request) {
+async function token(req: Request, url: URL) {
   const ctype = req.headers.get('content-type') || ''
   let body: Record<string, string> = {}
   if (ctype.includes('application/json')) {
@@ -210,7 +210,7 @@ async function token(req: Request) {
     body = Object.fromEntries(new URLSearchParams(text))
   }
 
-  const grant = body.grant_type
+  const grant = body.grant_type || url.searchParams.get('grant_type') || ''
   if (grant === 'password') {
     const email = body.email || (body.username ? `${body.username}@maal.com` : '')
     // App uses personal_id@maal.com
