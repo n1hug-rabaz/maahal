@@ -11,6 +11,8 @@
   "dependencies": {
     "@heroicons/react": "^2.2.0",
     "@hookform/resolvers": "^5.9.1",
+    "@neon/config": "^1.14.22",
+    "@neon/env": "^2.1.25",
     "@supabase/ssr": "0.12.7",
     "@supabase/supabase-js": "^2.117.3",
     "date-fns": "^3.6.0",

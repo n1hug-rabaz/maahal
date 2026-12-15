@@ -1,6 +1,6 @@
 'use client'
 
-import { useLayoutEffect } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 import { X } from 'lucide-react'
 import { createPortal } from 'react-dom'
 import { useDialogFocus } from '@/lib/hooks/useDialogFocus'
@@ -20,6 +20,8 @@ export default function Modal({
 }) {
   // Esc, מלכודת פוקוס והחזרת הפוקוס לפותח — במקום אחד לכל החלונות
   const dialogRef = useDialogFocus<HTMLDivElement>(open, onClose)
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => setMounted(true), [])
 
   useLayoutEffect(() => {
     if (!open) return
@@ -34,7 +36,8 @@ export default function Modal({
     }
   }, [open])
 
-  if (!open) return null
+  // createPortal needs document — skip SSR / pre-hydration
+  if (!open || !mounted) return null
 
   return createPortal(
     <div

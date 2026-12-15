@@ -37,7 +37,7 @@ export function ProfileMenu({
 
   return (
     <>
-      <div className="relative">
+      <div className="relative flex items-center gap-2">
         <button
           onClick={() => setOpen(!open)}
           className="relative h-11 w-11 rounded-full bg-slate-800 border border-yellow-600 text-white font-bold flex items-center justify-center hover:bg-slate-700 transition-colors shadow-lg"
@@ -48,6 +48,16 @@ export function ProfileMenu({
           {loaded ? initial : (
             <span className="h-4 w-4 rounded-full bg-slate-600 animate-pulse" aria-hidden="true" />
           )}
+        </button>
+        <button
+          type="button"
+          onClick={() => void handleLogout()}
+          className="inline-flex items-center gap-1.5 min-h-[44px] px-2.5 sm:px-3 rounded-lg border border-red-400/40 bg-red-500/10 text-red-200 hover:bg-red-500/20 hover:text-red-100 text-sm font-medium transition-colors"
+          aria-label="התנתק"
+          title="התנתק"
+        >
+          <LogOut className="w-4 h-4 shrink-0" aria-hidden="true" />
+          <span className="hidden sm:inline">התנתק</span>
         </button>
 
         {open && (
