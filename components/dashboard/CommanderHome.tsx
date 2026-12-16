@@ -335,7 +335,7 @@ export default function CommanderHome({
         {[
           { href: '/my-trainings', label: 'אישור אימונים', icon: ClipboardCheck },
           { href: '/password-requests', label: 'איפוסי סיסמה', icon: KeyRound },
-          { href: '/soldiers', label: 'חיילי המגמה', icon: Users },
+          { href: '/users', label: 'ניהול משתמשים', icon: Users },
           { href: '/reports/trainings', label: 'דוחות', icon: TrendingUp },
         ].map((a) => (
           <QuickActionTile key={a.href} {...a} />

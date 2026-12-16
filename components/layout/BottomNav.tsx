@@ -6,7 +6,7 @@ import Link from 'next/link'
 import { navHref, isNavActive } from '@/lib/navigation'
 import { usePathname } from 'next/navigation'
 import {
-  Home, Calendar, BookOpen, Users, BarChart3, ClipboardList, UserCog, MoreHorizontal, KeyRound, UserPlus,
+  Home, Calendar, BookOpen, Users, BarChart3, ClipboardList, UserCog, MoreHorizontal, KeyRound,
 } from 'lucide-react'
 import { bottomNavItemsFor, moreItemsFor, shortLabelFor, type NavKey } from '@/lib/permissions'
 
@@ -23,7 +23,6 @@ const ICONS: Record<NavKey, typeof Home> = {
   lectures: BookOpen,
   reports: BarChart3,
   'password-requests': KeyRound,
-  'signup-requests': UserPlus,
   more: MoreHorizontal,
 }
 

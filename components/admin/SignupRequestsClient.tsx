@@ -14,11 +14,11 @@ import {
 } from 'lucide-react'
 
 /**
- * בקשות הצטרפות של קצינים וחונכים שנרשמו עם Google.
+ * אישור הרשאות: בקשות של קצינים וחונכים שנרשמו עם Google.
  *
  * אישור יוצר את הפרופיל בתפקיד המבוקש ומוסיף את האדם לחיילי המגמה;
- * עד אז אין לו גישה לשום נתון. ההחלטה נאכפת במסד (decide_signup_request) —
- * כאן התור, החיפוש והחלון שמסביר מה בדיוק יקרה לפני שלוחצים.
+ * עד אז אין לו גישה לשום נתון. ההחלטה נאכפת במסד (decide_signup_request).
+ * מוצג כסקציה בתוך ניהול משתמשים (בלי מסך נפרד).
  */
 
 type Status = SignupRequest['status']
@@ -56,7 +56,7 @@ const ERRORS: Record<string, string> = {
   already_registered: 'למבקש כבר יש חשבון פעיל במערכת.',
   account_deleted: 'חשבון ה-Google של המבקש נמחק בינתיים.',
   not_allowed_role: 'אין לך הרשאה לאשר תפקיד זה.',
-  not_allowed: 'אין לך הרשאה לטפל בבקשות הצטרפות.',
+  not_allowed: 'אין לך הרשאה לאשר הרשאות.',
 }
 
 const STALE_HOURS = 24
@@ -208,16 +208,18 @@ export default function SignupRequestsClient({ initial }: { initial: SignupReque
   }
 
   return (
-    <div className="max-w-4xl mx-auto pb-24">
+    <div className="pb-8">
       {/* ── כותרת ── */}
       <header className="mb-5 flex items-start justify-between gap-3">
         <div className="flex items-start gap-3">
-          <span className="w-11 h-11 rounded-2xl bg-slate-900 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <span className="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center shrink-0 shadow-sm">
             <UserPlus className="h-5 w-5" aria-hidden="true" />
           </span>
           <div>
-            <h1 className="text-2xl font-bold text-slate-900">בקשות הצטרפות</h1>
-            <p className="text-sm text-slate-600 mt-0.5">קצינים וחונכים שנרשמו עם Google ומחכים לאישור שלך</p>
+            <h2 className="text-xl font-bold text-slate-900">אישור הרשאות</h2>
+            <p className="text-sm text-slate-600 mt-0.5">
+              קצינים וחונכים שנרשמו עם Google ומחכים לאישור ההרשאות שלך
+            </p>
           </div>
         </div>
         {counts.pending > 0 && (
@@ -377,7 +379,7 @@ export default function SignupRequestsClient({ initial }: { initial: SignupReque
       )}
 
       {/* ── חלון בקשה: פרטים / אישור / דחייה ── */}
-      <Modal open={!!selected} onClose={close} label={selected ? `בקשת הצטרפות של ${selected.full_name}` : 'בקשת הצטרפות'} zIndex={70}>
+      <Modal open={!!selected} onClose={close} label={selected ? `בקשת הרשאות של ${selected.full_name}` : 'בקשת הרשאות'} zIndex={70}>
         {selected && (
           <div className="relative w-full max-w-lg rounded-3xl bg-white shadow-2xl max-h-[88vh] flex flex-col overflow-hidden">
             <div className="flex items-center gap-3 px-5 pt-5 pb-4 border-b border-slate-100">
@@ -432,7 +434,7 @@ export default function SignupRequestsClient({ initial }: { initial: SignupReque
                     className="flex-1 min-h-[48px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm inline-flex items-center justify-center gap-1.5"
                   >
                     <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-                    אישור הצטרפות
+                    אישור הרשאות
                   </button>
                   <button
                     type="button"
@@ -446,7 +448,7 @@ export default function SignupRequestsClient({ initial }: { initial: SignupReque
               )}
 
               {selected.status === 'pending' && mode === 'approve' && (
-                <section aria-label="אישור ההצטרפות" className="rounded-2xl border-2 border-emerald-200 bg-emerald-50/60 p-4 space-y-3">
+                <section aria-label="אישור ההרשאות" className="rounded-2xl border-2 border-emerald-200 bg-emerald-50/60 p-4 space-y-3">
                   <p className="text-sm font-bold text-emerald-900">מה יקרה כשתאשר:</p>
                   <ul className="space-y-2 text-sm text-slate-800">
                     {[

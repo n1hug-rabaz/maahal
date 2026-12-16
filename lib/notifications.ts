@@ -110,7 +110,8 @@ export function notificationHref(n: {
       return n.request_id ? `/reports/feedback?focus=${n.request_id}` : '/reports/feedback'
     case 'signup_request': {
       const sid = typeof n.data?.signup_id === 'string' ? n.data.signup_id : null
-      return sid ? `/signup-requests?focus=${sid}` : '/signup-requests'
+      // אישור הרשאות מאוחד תחת ניהול משתמשים
+      return sid ? `/users?focus=${sid}` : '/users'
     }
     case 'signup_approved':
       return '/dashboard'

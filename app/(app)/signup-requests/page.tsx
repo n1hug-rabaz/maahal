@@ -1,16 +1,12 @@
-import { createServerSupabase } from '@/lib/supabase/server'
-import { SIGNUP_SELECT, type SignupRequest } from '@/lib/signupRequests'
-import SignupRequestsClient from '@/components/admin/SignupRequestsClient'
+import { redirect } from 'next/navigation'
 
-// תור בקשות ההצטרפות נטען בשרת, והדפדפן מקבל אותו מוכן.
-export const dynamic = 'force-dynamic'
-
-export default async function SignupRequestsPage() {
-  const supabase = createServerSupabase()
-  const { data } = await supabase
-    .from('signup_requests')
-    .select(SIGNUP_SELECT)
-    .order('created_at', { ascending: false })
-
-  return <SignupRequestsClient initial={(data || []) as unknown as SignupRequest[]} />
+// נתיב ישן — אישור הרשאות אוחד לניהול משתמשים.
+export default function SignupRequestsPage({
+  searchParams,
+}: {
+  searchParams?: { [key: string]: string | string[] | undefined }
+}) {
+  const focusRaw = searchParams?.focus
+  const focus = typeof focusRaw === 'string' ? focusRaw : Array.isArray(focusRaw) ? focusRaw[0] : null
+  redirect(focus ? `/users?focus=${encodeURIComponent(focus)}` : '/users')
 }
